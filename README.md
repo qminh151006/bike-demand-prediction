@@ -97,12 +97,12 @@ Chạy tuần tự các notebook:
 
 Bảng PHASE 8 trên test trước khi fit lại model cuối:
 
-| Model | MAE | RMSE | R² | Training Time |
-|---|---:|---:|---:|---:|
-| XGBoost | 35.91 | 58.95 | 0.9241 | 0.95 s |
-| Random Forest | 37.36 | 62.73 | 0.9140 | 1.97 s |
-| GRU | 48.27 | 69.09 | 0.8957 | 27.84 s |
-| Linear Regression | 57.79 | 83.94 | 0.8461 | 0.05 s |
+| Model             |   MAE |  RMSE |     R² | Training Time |
+| ----------------- | ----: | ----: | -----: | ------------: |
+| XGBoost           | 35.91 | 58.95 | 0.9241 |        0.95 s |
+| Random Forest     | 37.36 | 62.73 | 0.9140 |        1.97 s |
+| GRU               | 48.27 | 69.09 | 0.8957 |       27.84 s |
+| Linear Regression | 57.79 | 83.94 | 0.8461 |        0.05 s |
 
 Feature set tốt nhất trong ablation là **time + weather + lag**. Model final được fit lại trên train + validation và đạt trên test:
 
@@ -117,7 +117,7 @@ Model final: `models/best_model_xgboost.pkl`.
 Sau khi chạy PHASE 11:
 
 ```powershell
-py -3.11 -m streamlit run app/app.py
+python -m streamlit run app/app.py
 ```
 
 Mở `http://localhost:8501`.
