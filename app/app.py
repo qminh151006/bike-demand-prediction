@@ -477,8 +477,17 @@ with st.sidebar:
     )
 
     st.subheader("Lịch trong ngày")
-    workingday = int(st.toggle("Ngày làm việc", value=True))
-    holiday = int(st.toggle("Ngày lễ", value=False))
+
+    day_type = st.radio(
+        "Chọn loại ngày",
+        options=["Ngày làm việc", "Ngày lễ"],
+        index=0,
+        horizontal=True,
+        key="day_type",
+    )
+
+    workingday = int(day_type == "Ngày làm việc")
+    holiday = int(day_type == "Ngày lễ")
 
     predict_clicked = st.button(
         "Dự báo 24 giờ",
